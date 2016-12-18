@@ -21,11 +21,16 @@ seguintes observações e dicas:
 
 1. tratar todos os _corner cases_ ou procurar implementações que os evitem;
 1. evitar o uso de variáveis do tipo ponto flutuante sempre que possível;
-1. se não for possível, definir um limiar _e_ (em geral, <img src="http://www.sciweavers.org/tex2img.php?eq=e%20%3D%2010%5E%7B-9%7D&bc=White&fc=Black&im=jpg&fs=12&ff=mathptmx&edit=0" align="center" border="0" alt="e = 10^{-9}" width="64" height="18" />)
+1. se não for possível, definir um limiar ![e](e.png) (em geral, ![eps](eps.png))
 para o teste de igualdades:
-    1. _a == b <=> fabs(a - b) < e_;
-    1. _a >= 0 <=> a > -e_;
-    1. _a <= 0 <=> a < e_;
+    ```
+    a == b <=> fabs(a - b) < e;
+    a >= 0 <=> a > -e;
+    a <= 0 <=> a < e;
+    ```
+
+    Uma possível implementação da igualdade em C++ é dada a seguir.
+
     ```C++
     // Comparação de igualdade entre variáveis do tipo ponto flutuante
     #define EPS 1e-9
@@ -74,12 +79,3 @@ O'ROURKE, Joseph. [Computational Geometry in C](https://www.amazon.com.br/Comput
 
 SKIENA, Steven S.; REVILLA, Miguel A. [Programming Challenges: The Programming Contest Training Manual](http://www.programming-challenges.com/), Springer, 2002.
 
-1. [Motivação](Motivacao.md)
-1. Elementos Primitivos
-    1. [Pontos](Pontos.md)
-    1. [Retas](Retas.md)
-    1. [Triângulos](Triangulos.md)
-    1. [Círculos](Circulos.md)
-    1. [Quadriláteros](Quadrilateros.md)
-    1. [Objetos Tridimensionais](3D.md)
-    1. [Polígonos](Polygon.md)
