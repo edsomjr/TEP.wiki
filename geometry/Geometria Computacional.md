@@ -21,7 +21,7 @@ seguintes observações e dicas:
 
 1. tratar todos os _corner cases_ ou procurar implementações que os evitem;
 1. evitar o uso de variáveis do tipo ponto flutuante sempre que possível;
-1. se não for possível, definir um limiar ![e](e.png) (em geral, ![eps](eps.png))
+1. se não for possível, definir um limiar ![e](geometry/e.png) (em geral, ![eps](geometry/eps.png))
 para o teste de igualdades:
     ```
     a == b <=> fabs(a - b) < e;
