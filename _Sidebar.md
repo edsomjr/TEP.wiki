@@ -1,3 +1,4 @@
 Teste de barra lateral
 
-1. [Strings](Strings/_Sidebar.md)
+1. [[Geometria Computacional]]
+1. [[Strings]]
