@@ -1,5 +1,4 @@
 **Índice**
 
-[[Geometria Computacional]]
-
-[[Strings]]
+1. [[Geometria Computacional]]
+1. [[Strings]]
