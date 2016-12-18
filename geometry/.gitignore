@@ -1,0 +1,6 @@
+*.bak
+prog
+*.o
+*.log
+*~
+*.swp
