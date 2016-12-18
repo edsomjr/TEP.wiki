@@ -21,9 +21,8 @@ seguintes observações e dicas:
 
 1. tratar todos os _corner cases_ ou procurar implementações que os evitem;
 1. evitar o uso de variáveis do tipo ponto flutuante sempre que possível;
-1. se não for possível, definir um limiar _e_ (em geral, _e = 10^{-9}_)
-<img src="http://www.sciweavers.org/tex2img.php?eq=e%20%3D%2010%5E%7B-9%7D&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="e = 10^{-9}" width="75" height="18" /> para
-o teste de igualdades:
+1. se não for possível, definir um limiar _e_ (em geral, <img src="http://www.sciweavers.org/tex2img.php?eq=e%20%3D%2010%5E%7B-9%7D&bc=White&fc=Black&im=jpg&fs=12&ff=mathptmx&edit=0" align="center" border="0" alt="e = 10^{-9}" width="64" height="18" />)
+para o teste de igualdades:
     1. _a == b <=> fabs(a - b) < e_;
     1. _a >= 0 <=> a > -e_;
     1. _a <= 0 <=> a < e_;
