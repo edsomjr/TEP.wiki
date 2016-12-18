@@ -1,4 +1,4 @@
-[[Geometria Computaciona]]
+[[Geometria Computacional]]
 
 1. [[Pontos]]
 1. [[Retas]]
