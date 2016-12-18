@@ -1,6 +1,3 @@
-Pontos
-------
-
 Os pontos são elementos básicos da geometria, e são elementos adimensionais
 (dimensão 0). A maioria dos outros elementos e definições da geometria se
 referem a pontos, e o termo ponto, em si, é um termo primitivo (sem definição).
@@ -112,8 +109,7 @@ if (p < q) {    // Perigo: comparação entre os endereços dos ponteiros! O
 Caso a representação para pontos escolhida não herde os comparadores padrão do
 C++, é necessário escrever os mesmos para a representação escolhida. Mesmo no
 caso do uso de pares, é necessário escrever ao menos o operador de comparação,
-para que o mesmo utilize o limiar _e_ (EPS) definido (ver seção
-[Motivação](Motivacao.md)).
+para que o mesmo utilize o limiar ![e](geometry/e.png) (EPS).
 
 Abaixo segue um exemplo de implementação do operador de igualdade:
 
@@ -265,7 +261,7 @@ Um ponto _P_ pode ser rotacionado _b_ graus radianos em torno da origem (0, 0),
 no sentido anti-horário, através da multiplicação do vetor posição _v_
 de _P_ pela matriz de rotação _R_, dada abaixo.
 
-![Matriz de Rotação 2D](rotation2D.png)
+![Matriz de Rotação 2D](geometry/rotation2D.png)
 
 Esta matriz pode ser deduzida observando-se que as coordenadas do ponto podem
 ser expressas como `x = r cos a, y = r sin a` (onde _a_ é o ângulo que o vetor
@@ -320,7 +316,7 @@ O mesmo raciocínio se aplica em três dimensões: as matrizes de rotação
 _Rx, Ry_ e _Rz_, que rotacionam, no sentido anti-horário, em torno dos eixos
 _x, y_ e _z_, respectivamente, são dadas abaixo.
 
-![Matrizes de Rotação 3D](rotation3D.png)
+![Matrizes de Rotação 3D](geometry/rotation3D.png)
 
 Dado um conjunto de pontos _P_, as operações de translação e rotação não alteram
 as distâncias entre os pares de pontos. Desta forma, se uma figura é
@@ -380,7 +376,7 @@ double dot_product(const Vector& u, const Vector& v)
 dois vetores e do cosseno do ângulo formado por estes vetores, conforme
 mostra a expressão abaixo.
 
-![Produto Escalar](dot.png)
+![Produto Escalar](geometry/dot.png)
 
 A relação acima nos permite computar o ângulo entre dois vetores.
 ```C++
@@ -407,7 +403,7 @@ O produto vetorial entre dois vetores pode ser definido pelo vetor resultante
 do determinante abaixo, onde _i, j, k_ são vetores unitários com mesma direção
 e sentido que os eixos _x, y, z_, respectivamente.
 
-![Produto vetorial](cross.png)
+![Produto vetorial](geometry/cross.png)
 
 Veja que, definido como um determinante, o produto vetorial não é comutativo:
 a troca da ordem dos vetores altera o sentido do resultado. Para vetores
