@@ -1,8 +1,8 @@
 Strings
 =======
 
-1. [Introdução](Strings/Introducao.md)
-1. [Representação de Strings](Strings/Representacao.md)
-1. [Algoritmos Elementares](Algoritmos.md)
-1. [Algoritmos de Busca](Busca.md)
+1. [[Strings]]
+1. [[Representação de Strings]]
+1. [[Algoritmos Elementares]]
+1. [[Algoritmos de Busca]]
 
