@@ -1,6 +1,3 @@
-Circulos
---------
-
 Um círculo é o conjunto de pontos equidistantes de um ponto _C_. A distância
 de um ponto do círculo ao seu **centro** _C_ é denominada **raio** _r_ do 
 círculo.
@@ -26,7 +23,7 @@ A equação do círculo pode ser deduzida a partir da expressão _d(P, C) = r_,
 onde _P = (x, y)_ é um ponto do círculo, _C = (x0, y0)_ é o centro do círculo
 e _r_ é o raio. A equação final é dada a seguir.
 
-![Equação do Círculo](circle.png)
+![Equação do Círculo](geometry/circle.png)
 
 Esta equação é útil para resolver vários problemas envolvendo círculos, como
 o problema de determinar se um ponto está dentro, fora ou sobre um círculo,
@@ -294,7 +291,7 @@ Para o caso _N = 3_ há uma interessante relação: se os pontos _P, Q, R_ não 
 colineares, a equação do círculo que passa por estes três pontos pode ser
 expressa pelo determinante abaixo.
 
-![Equação do círculo que passa por 3 pontos](discriminante4D.png)
+![Equação do círculo que passa por 3 pontos](geometry/discriminante4D.png)
 
 Este determinante também pode ser utilizado para determinar se 4 pontos são
 cocirculares, substituindo as coordenadas do quarto ponto nas variáveis da
@@ -354,7 +351,7 @@ de interseção;
 Se _C1 = (x1, y1)_ e _C2 = (x2, y2)_, então as coordenadas dos pontos de
 interseção _P1_ e _P2_ são dadas pelas expressões abaixo.
 
-![Interseção entre dois círculos](circle_intersection.png)
+![Interseção entre dois círculos](geometry/circle_intersection.png)
 
 ```C++
 // Definição das classes Point e Circle
@@ -406,7 +403,7 @@ Se estas coordenadas forem levadas para a equação do círculo de centro
 _C_ e raio _r_ (isto é, _(x - Cx)² + (y - Cy)² = r²)_, obtemos o polinômio
 quadrático _au² + bu + c = 0_, onde
 
-![Coeficientes da interseção entre círculo e reta](coefs.png)
+![Coeficientes da interseção entre círculo e reta](geometry/coefs.png)
 
 O discriminante _D_ (delta) desta equação caracteriza as possíveis interseções:
 

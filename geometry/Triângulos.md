@@ -1,6 +1,3 @@
-Triângulos
-----------
-
 Os triângulos são polígonos com três vértices e três arestas. É o mais
 simples dos polígonos, mas guarda uma série de propriedades e características
 notáveis.
@@ -81,7 +78,7 @@ _AB + AC + BC = 180º_).
 É possível determinar os ângulos internos de um triângulo através da
 **Lei dos Cossenos**, enunciada abaixo.
 
-![Lei dos Cossenos](cosine_law.png)
+![Lei dos Cossenos](geometry/cosine_law.png)
 
 ```C++
 class Triangle {
@@ -143,7 +140,7 @@ onde _A_ é a área do triângulo de lados _a, b, c_ e _s_ é o semiperímetro
 (metade do perímetro). Esta abordagem é a mais
 apropriada na representação do triângulo pela medida de seus lados.
 
-![Fórmula de Heron](heron.png)
+![Fórmula de Heron](geometry/heron.png)
 
 ```C++
 class Triangle {
@@ -169,23 +166,23 @@ Existem variantes da fórmula de Heron que permitem o cálculo da área do
 triângulo em termos de outras medidas, como as medianas, as alturas ou os
 ângulos internos. Se _ma, mb, mc_ são as medidas das medianas, então
 
-![Área em função das medianas](area_medianas.png)
+![Área em função das medianas](geometry/area_medianas.png)
 
 Se _ha, hb, hc_ são medidas as alturas, então
 
-![Área em função das alturas](area_alturas.png)
+![Área em função das alturas](geometry/area_alturas.png)
 
 Por fim, sendo usando a notação de lados e ângulos já estabelecida, é possível
 computar a área, conhecidos os três ângulos e apenas um dos três lados:
 
-![Área em função dos ângulos](area_angulos.png)
+![Área em função dos ângulos](geometry/area_angulos.png)
 
 A terceira maneira é computar a área a partir das coordenadas dos vértices.
 Se os vértices de um triângulo são _P = (x1, y1), Q = (x2, y2), R = (x3, y3)_,
 a área _A_ do triângulo é dada pela metade do módulo do determinante mostrado
 abaixo.
 
-![Área por determinante](detarea.png)
+![Área por determinante](geometry/detarea.png)
 
 Naturalmente, esta é a melhor abordagem para a representação do triângulo pelas
 coordenadas de seus vértices.
@@ -244,7 +241,7 @@ perímetro. As coordenadas do centro _O_ do círculo inscrito são obtidas pela
 média ponderada das coordenadas _x_ e _y_ pelos comprimentos dos lados
 opostos. As fórmulas abaixo sintetizam estas afirmações.
 
-![Círculo Inscrito](incircle.png)
+![Círculo Inscrito](geometry/incircle.png)
 
 ```C++
 // Definição da classe Ponto
@@ -286,7 +283,7 @@ O raio do circuncentro é dado pela razão entre o produto das medidas de seus
 lados e o quádruplo de sua área. As coordenadas do circuncentro podem ser
 determinadas pelas expressões abaixo, onde _|A|² = Ax² + Ay²_.
 
-![Círculo Circunscrito](circumcircle.png)
+![Círculo Circunscrito](geometry/circumcircle.png)
 
 ```C++
 // Definição da classe Ponto
@@ -329,7 +326,7 @@ triângulo e seus lados opostos. Se _A, B, C_ são os ângulos internos opostos 
 lados _a, b, c_, e _R_ é o raio do círculo circunscrito, então a razão entre
 o lado e o seno do ângulo oposto é igual a 2 vezes o raio _R_.
 
-![Lei dos Senos](sinelaw.png)
+![Lei dos Senos](geometry/sinelaw.png)
 
 ```C++
 // Definição da classe Ponto

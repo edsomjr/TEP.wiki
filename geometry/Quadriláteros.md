@@ -1,6 +1,3 @@
-Quadriláteros
--------------
-
 Quadriláteros são figuras geométricas bidimensionais compostas por quatro
 vértices, quatro arestas e quatro ângulos internos. As relações entre o lados
 e os ângulos internos permitem a classificação dos quadriláteros, sendo o

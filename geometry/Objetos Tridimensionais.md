@@ -1,6 +1,3 @@
-Objetos Tridimensionais
------------------------
-
 Embora sejam menos comuns do que os objetos bidimensionais em competições, os
 primitivos geométricos tridimensionais podem aparecer em problemas, tanto
 como ponto central da questão ou como uma etapa intermediária para atingir 
@@ -18,13 +15,13 @@ distância de um ponto da esfera a _C_ é denominada **raio** _r_.
 A esfera por ser representa, em coordenadas cartesianas, pela equação abaixo,
 onde (_x0, y0_) são as coordenadas do centro e _r_ é o raio.
 
-![Esfera em coordenadas cartesianas](esfera_cartesiana.png)
+![Esfera em coordenadas cartesianas](geometry/esfera_cartesiana.png)
 
 Pode ser útil, porém, utilizar a representação da esfera em coordenadas
 esféricas, onde _r_ é o raio, _theta_ um ângulo que varia de 0 a 2PI e 
 _phi_ é um ângulo que varia de 0 a PI, conforme apresentado abaixo.
 
-![Esfera em coordenadas esféricas](esfera_esfericas.png)
+![Esfera em coordenadas esféricas](geometry/esfera_esfericas.png)
 
 A área da superfície da esfera é dada por `A = 4*PI*r^2`, e o seu volume é
 igual a `V = (4/3)*PI*r^3`, o que pode ser verificado através das integrais de
@@ -128,13 +125,13 @@ o volume pode ser determinado através do módulo do produto misto
 `<x, y>` é o produto interno entre os vetores `x` e `y`. Na prática, este
 produto misto é equivalente ao determinante abaixo.
 
-![Produto Misto](prod_misto.png)
+![Produto Misto](geometry/prod_misto.png)
 
 Se conhecidos apenas os comprimentos `a, b, c` das arestas e os ângulos internos
 `m, n, p` formados entre elas, é possível computar o volume do paralelogramo
 através da expressão abaixo.
 
-![Volume paralelepípedo](volume_paral.png)
+![Volume paralelepípedo](geometry/volume_paral.png)
 
 ```C++
 // Definição da classe Vector3D

@@ -1,6 +1,3 @@
-Retas
------
-
 As retas são elementos unidimensionais da geometria e, assim como a palavra
 ponto, reta também é um termo primitivo da geometria.
 
@@ -106,7 +103,7 @@ Contudo, este processo pode ser simplificado com o uso de Álgebra Linear: se
 três pontos _P = (x1, y1), Q = (x2, y2)_ e _R = (x, y)_ são colineares
 (isto é, pertencem a uma mesma reta), então o determinante abaixo se anula.
 
-![DiscriminanteRetas2D](discriminante2D.png)
+![DiscriminanteRetas2D](geometry/discriminante2D.png)
 
 Desta forma, temos _a = y1 - y2, b = x2 - x1, c = x1y2 - x2y1_. Importante
 notar que este determinante, além de permitir a identificação dos coeficientes
@@ -340,7 +337,7 @@ direção da reta que passa por _P_ e _Q_ é dado por _u = (x1 - x2, y1 - y2)_.
 De posse dos vetores de direção, o cosseno ângulo entre as retas é dado pela
 expressão abaixo:
 
-![Ângulo entre vetores](angle.png)
+![Ângulo entre vetores](geometry/angle.png)
 
 Para achar o ângulo, basta computar a função inversa do cosseno (`acos`, na
 biblioteca de matemática padrão do C/C++) no lado direito da expressão acima.
@@ -378,12 +375,12 @@ _P_.
 Seja usando álgebra, geometria ou álgebra linear, é possível mostrar que
 esta distância _d_ entre _P = (x0, y0)_ e a reta _ax + by + c = 0_ é dada por
 
-![Distância de um ponto a uma reta](distPointLine.png)
+![Distância de um ponto a uma reta](geometry/distPointLine.png)
 
 As coordenadas de _Q = (x1, y1)_ podem ser obtidas utilizando-se as expressões
 abaixo
 
-![Ponto mais próximo](closestPoint.png)
+![Ponto mais próximo](geometry/closestPoint.png)
 
 Abaixo temos a implementação da distância e do ponto mais próximo em C++.
 
@@ -440,7 +437,7 @@ o ponto _R_ pertence a reta (_D = 0_), ou está no  semiplano à esquerda
 (_D > 0_) ou no semiplano à direita (_D < 0_). A orientação
 (esquerda ou direita) diz respeito à direção que vai de _P_ a _Q_.
 
-![Discriminante](discriminante.png)
+![Discriminante](geometry/discriminante.png)
 
 ```C++
 // Definição da classe Point

@@ -1,6 +1,3 @@
-Polígonos
----------
-
 Polígonos são figuras planas delimitadas por caminhos fechados (o vértice de
 partida é o vértice de chegada), compostos por segmentos de retas que une
 pontos (**vértices**) consecutivos. Os segmentos que unem os vértices são
@@ -78,7 +75,7 @@ representação dada. Ela corresponde a metade do valor absoluto do
 aspas significam que a notação remete a um determinante, mas não é um
 determinante de fato, uma vez que a matriz não é quadrada).
 
-![Área de um polígono](area.png)
+![Área de um polígono](geometry/area.png)
 
 ```C++
 // Definição da classe Point
@@ -110,7 +107,7 @@ _n_ e um dos três valores abaixo:
 1. apótema, ou raio do círculo inscrito (_r_);
 1. raio do círculo circunscrito (_R_);
 
-![Área do Polígono Regular](area_polygon.png)
+![Área do Polígono Regular](geometry/area_polygon.png)
 
 ### Polígonos côncavos e convexos
 
@@ -289,7 +286,7 @@ O raio _R_ do círculo circunscrito é igual ao raio do polígono: a distância 
 o seu centro e um de seus vértices. A área do polígono pode então ser
 computada a partir de _R_ e de _n_, através da expressão dada abaixo.
 
-![Área do círculo circunscrito](circumarea.png)
+![Área do círculo circunscrito](geometry/circumarea.png)
 
 ```C++
 // Definição da constante PI
@@ -304,12 +301,12 @@ double area(double R, int n)
 O raio _r_ do círculo inscrito pode ser determinado a partir da medida _s_
 de um dos lados do polígono regular, através da relação abaixo,
 
-![Raio do círculo inscrito](inradius.png)
+![Raio do círculo inscrito](geometry/inradius.png)
 
 ou a partir do raio _R_ do círculo circunscrito e _n_, pela relação dada a
 seguir.
 
-![Raio do círculo inscrito](inradius2.png)
+![Raio do círculo inscrito](geometry/inradius2.png)
 
 ### Envoltório convexo
 
