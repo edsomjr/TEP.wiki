@@ -1,6 +1,3 @@
-Introdução
-==========
-
 1. Contextualização
 
 * sequências de caracteres, ou _strings_, constituem uma maneira natural de
