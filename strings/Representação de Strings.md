@@ -28,6 +28,10 @@ A strings `s1`, não inicializada, comporta até 100 caracteres (mais o terminad
 informado o número de caracteres (o compilador completa esta informação
 automaticamente).
 
+Importante notar que, devido a aritmética de ponteiros da linguagem, as strings
+em C tem como primeiro elemento indexado em zero, não em um. Assim, `s[2]`
+representa o terceiro, e não o segundo, elemento da string.
+
 A biblioteca padrão do C oferece o cabeçalho `string.h`, onde são declaradas
 várias funções para a manipulação de strings, e o cabeçalho `stdlib.h`, que
 traz funções para conversão de strings para valores numéricos. Algumas destas
@@ -128,10 +132,97 @@ int main()
 C++
 ---
 
-Classe
+Embora seja possível utilizar a abordagem e as bibliotecas citadas anteriormente
+para a linguagem C em C++, existe uma representação em C++ de strings baseada
+em classes. O uso de classes para representar strings traz a vantagem de poder
+manter outras informações sobre a string sempre atualizadas e com acesso em
+`O(1)`; por outro lado, esta representação demanda mais memória do que a 
+representação em C. Existem técnicas para tentar reduzir a memória utilizada,
+como a _Small String Optimization_.
 
-        #include <string>
+A classe fundamental dentre as várias classes que representam strings em C++
+é a `std::string`. O seu comportamento e seus principais métodos são ilustrados
+no código abaixo.
+```C
+#include <iostream>
 
+using namespace std;
+
+int main()
+{
+    string a = "Test";
+    string b = "TEP";
+
+    // Tamanho da string
+    auto s = a.size();      // s = 4, zero terminador não é computado
+    s = b.size();           // s = 3
+
+    // Comparação
+    auto r = (a == b);      // r = false, "Test" e "TEP" são distintas
+    r = (a != b);           // r = true, "Test" e "TEP" são distintas
+    r = (a < b);            // r = false, "Test" sucede "TE" na ordem lexicográfica
+    r = (a > b);            // r = true, "Test" sucede "TE" na ordem lexicográfica
+
+    s = strncmp(a, b, 1);   // s = 0, as strings são iguais no primeiro caractere
+    s = strncmp(a, b, 2);   // s > 0, "Te" sucede "TE" na ordem lexicográfica
+
+    // Cópia
+    a = b;                  // a = "TEP"
+
+    // Acesso aos elementos individuais
+    a[1] = 'A';             // a = "TAP"
+    auto c = a.front();     // c = 'T', primeiro elemento
+    c = a.back();           // c = 'P', último elemento
+
+    // Conversão de string para valores numéricos
+    a = "123.45";
+    auto d = stod(a);       // d = 123.45;
+    auto i = stoi(a);       // i = 123
+
+    a = "10000000000000000000000000000000000000000";
+    auto ll = stoll(a, NULL, 2);   // ll = 1099511627776, conversão de base binária
+
+    // Conversão de valores numéricos para strings
+    a = to_string(999);     // a = "999"
+    a = to_string(9.99);    // a = "9.99"
+
+    // Concatenação
+    b = "xyz";              // b = "xyz"
+    a = "abcba";            // a = "abcba"
+
+    a +=  b;                // a = "abcbaxyz"
+    a += a.substr(0, 3);    // a = "abcbaxyzabc"
+
+    // Busca de caracteres
+    auto p = a.find('b');   // p = 1, índice da primeira ocorrência de 'b'
+    p = a.rfind('b');       // p = 9, índice da última ocorrência de 'b'
+    p = a.find("cba");      // p = 2, índice da primeira coorrência de "cba"
+    p = a.find("dd");       // p = string::npos, "dd" não é substring de a
+
+    p = a.find_first_not_of("abc");     // i = 5, a[0..4] contém apenas caracteres em "abc"
+    p = a.find_first_of("z");           // i = 7, a[0..6] contém caracteres diferentes de "z"
+
+    return 0;
+}
+```
+
+O método `c_str()` permite obter, a partir de uma string C++, uma representação 
+compatível com a utilizada em C. Deste modo, é possível utilizar funções 
+escritas para strings em C a partir de instâncias C++, como no exemplo abaixo.
+```C++
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+    string a = "Test";
+
+    printf("%s\n", a.c_str());
+
+    return 0;
+}
+```
 
 Python
 ------
@@ -140,13 +231,103 @@ Python
 
         import string
 
+IO
+--
+
+Cada linguagem tem mecanismos apropriados para a leitura e escritas de 
+strings a partir do terminal. Em C, são utilizadas as funções `printf()` e
+`scanf()`:
+```C
+#include <stdio.h>
+
+int main()
+{
+    char s[1024];
+
+    scanf("%s", s);
+
+    printf("s = [%s]\n", s);
+
+    return 0;
+}
+```
+
+A função `scanf()` fará a leitura da entrada até encontrar um caractere de 
+espaço (quebra de linha, tabulações, espaço em branco, etc). Se a intenção é
+ler uma linha na íntegra, deve ser utilizada a função `fgets()`.
+```C
+#include <stdio.h>
+
+int main()
+{
+    char line[1024];
+
+    fgets(line, 1024, stdin);
+
+    printf("s = [%s]\n", s);
+
+    return 0;
+}
+```
+
+A função `fgets()` é mais segura que a `scanf()`, pois utiliza o segundo
+parâmetro como limite máximo de caracteres (mais o zero terminador) a serem
+lidos e escritos no primeiro parâmetro. Vale notar que a função `fgets()` 
+insere, no primeiro parâmetro, o caractere de nova linha, se o encontrar 
+(a função também termina se for encontrado o caractere `EOF`, que indica o fim 
+do arquivo).
+
+Em C++, strings podem ser lidas e escritas com os operadores `<<`  e `>>` das
+classes `cin` e `cout`, respectivamente:
+```C++
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+    string s;
+
+    cin >> s;
+    cout << s;
+
+    return 0;
+}
+```
+
+A classe `cin` se comporta de forma semelhante à função `scanf()`, lendo a 
+entrada até encontrar um caractere que indique um espaço em branco. Para ler
+linhas inteiras, de forma semelhante à `fgets()`, basta usar a função
+`getline()`:
+```C++
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+    string line;
+
+    getline(cin, line);
+
+    cout << line;
+
+    return 0;
+}
+```
+
+Porém, diferentemente da função `fgets()`, a função `getline()` despreza o 
+caractere de fim de linha, e não o insere na string apontada pelo segundo
+parâmetro.
 
 ### Referências
 
-HALIM, Steve; HALIM, Felix. [Competitive Programming 3](http://cpbook.net/), Lulu, 2013.
+AHLGREN, John. [Small String Optimization and Move Operations](http://john-ahlgren.blogspot.com.br/2012/03/small-string-optimization-and-move.html). Acesso em 16/12/2016.
+
+CPPREFERENCE. [Null-terminated byte strings](http://en.cppreference.com/w/cpp/string/byte). Acesso em 21/12/2016.
 
 CROCHEMORE, Maxime; RYTTER, Wojciech. [Jewels of Stringology: Text Algorithms](http://site.ebrary.com/lib/univbrasilia/reader.action?docID=10201155), WSPC, 2002.
 
-REFERÊNCIA C
-REFERÊNCIA CPP
-REFERÊNCIA Python
+DAVID. [A look at std::string implementations in C++](http://info.prelert.com/blog/cpp-stdstring-implementations). Acesso em 22/12/2016.
+
+HALIM, Steve; HALIM, Felix. [Competitive Programming 3](http://cpbook.net/), Lulu, 2013.
