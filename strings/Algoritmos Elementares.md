@@ -13,6 +13,8 @@ Mapas e Filtros
 Tokenização
 -----------
 
+strtok();
+
 Tabelas de substituição
 -----------------------
 
