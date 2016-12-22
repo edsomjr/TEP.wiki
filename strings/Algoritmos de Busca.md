@@ -76,23 +76,23 @@ aconteceu a falha. Contudo, devemos ter cuidado quando há repetições de letra
 no padrão. Mais precisamente, para que o salto seja seguro, devemos identificar
 a maior borda possível para `pat[1..j]`: devemos saltar para a posição onde
 a borda se inicia. Assim, o **salto seguro de Morris-Pratt** para o padrão
- `pat[1..j]` é dado por
+ `pat[1..j], j = 1, 2, ..., m` é dado por
 
         MP_shift[j] = j - |border(pat[1..j])|
 
 Lembre-se de que `border(s)` é a maior substring `x` de `s` que é, ao mesmo 
 tempo, sufixo e prefixo de `s`. No caso especial de uma string vazio, o 
 salto deve assumir o valor mínimo de 1, de modo que devemos fazer
-`|border(pat[1..0])| = -1`.
+`MP_shift[0] = 1`.
 
-De posse do vetor `MP_shift`, temos a seguinte implementação do algoritmo de
+De posse do vetor `MP_shift`, temos uma possível implementação do algoritmo de
 Morris-Pratt.
 ```C++
-bool MP(const string& text, const string& pat)
+int MP(const string& text, const string& pat)
 {
     int n = text.size();
     int m = pat.size();
-    int i = 0, j = 0;
+    int i = 0, j = 0, occ = 0;
 
     while (i <= n + m)
     {
@@ -100,13 +100,13 @@ bool MP(const string& text, const string& pat)
             ++j;
 
         if (j == m)
-            return true;
+            ++occ;
 
         i += MP_shift[j];
         j = max(0, j - MP_shift[j]);
     } 
 
-    return false;
+    return occ;
 }
 ```
 

@@ -231,7 +231,7 @@ Python
 
         import string
 
-IO
+I/O
 --
 
 Cada linguagem tem mecanismos apropriados para a leitura e escritas de 
@@ -325,6 +325,8 @@ parâmetro.
 AHLGREN, John. [Small String Optimization and Move Operations](http://john-ahlgren.blogspot.com.br/2012/03/small-string-optimization-and-move.html). Acesso em 16/12/2016.
 
 CPPREFERENCE. [Null-terminated byte strings](http://en.cppreference.com/w/cpp/string/byte). Acesso em 21/12/2016.
+
+CPPREFERENCE. [std::basic_string](http://en.cppreference.com/w/cpp/string/basic_string). Acesso em 21/12/2016.
 
 CROCHEMORE, Maxime; RYTTER, Wojciech. [Jewels of Stringology: Text Algorithms](http://site.ebrary.com/lib/univbrasilia/reader.action?docID=10201155), WSPC, 2002.
 
