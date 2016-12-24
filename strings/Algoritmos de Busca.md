@@ -59,12 +59,12 @@ Por exemplo, considere `text = "xyzabcdfgh"` e `pat = "abcde"`. A comparação
 entre a substring com início no índice 3 (a saber, `abcdf`) e o padrão falha
 no último caractere (`'f' != 'e'`), localizado no índice 7. Como todos 
 os caracteres do padrão são distintos, é possível identificar que o padrão não
-pode ocorrer nos índices de 4 a 6, mas `occurrences()` ainda assim realiza tais
-comparações.
+pode ocorrer a partir dos índices de 4 a 6, mas `occurrences()` ainda assim 
+realiza tais comparações.
 
 O algoritmo de Morris-Pratt explora justamente as comparações entre caracteres
 já feitas, movendo o índice de ínicio das comparações entre as substrings e o
-padrão para a posição mais distante o possível. Para melhor explicar o 
+padrão para a posição mais distante possível. Para melhor explicar o 
 funcionamento de tal algoritmo, precisamos de algumas definições preliminares.
 
 Chamamos **salto seguro** `s` ao inteiro positivo tal que há garantias de que
@@ -75,13 +75,13 @@ Quando o padrão contém caracteres distintos, é seguro saltar para a posição
 aconteceu a falha. Contudo, devemos ter cuidado quando há repetições de letras
 no padrão. Mais precisamente, para que o salto seja seguro, devemos identificar
 a maior borda possível para `pat[1..j]`: devemos saltar para a posição onde
-a borda se inicia. Assim, o **salto seguro de Morris-Pratt** para o padrão
+esta borda se inicia. Assim, o **salto seguro de Morris-Pratt** para o padrão
  `pat[1..j], j = 1, 2, ..., m` é dado por
 
         MP_shift[j] = j - |border(pat[1..j])|
 
 Lembre-se de que `border(s)` é a maior substring `x` de `s` que é, ao mesmo 
-tempo, sufixo e prefixo de `s`. No caso especial de uma string vazio, o 
+tempo, sufixo e prefixo de `s`. No caso especial de uma string vazia, o 
 salto deve assumir o valor mínimo de 1, de modo que devemos fazer
 `MP_shift[0] = 1`.
 
@@ -110,6 +110,79 @@ int MP(const string& text, const string& pat)
 }
 ```
 
+O algoritmo de Morris-Pratt realiza, no máximo, um número de comparações linear 
+em termos dos tamanhos de `text` e `pat`, a saber, `2n - m` comparações. Isto 
+pode ser observado da seguinte maneira: serão feitas, no máximo, a comparação
+`pat[j] == text[i + j]` pode falhar, no máximo, `n - m + 1` vezes (o primeiro
+laço é executado `n - m + 1`  vezes) e pode ter sucesso, no máximo, `n` vezes
+(quando o padrão e o texto são idênticos). Caso a primeira comparação seja 
+bem sucedida, ela não pode falhar no índice 0. Daí o máximo de comparações será
+igual a `n + (n - m) = 2n - m`.
+
+Assim, o algoritmo MP é linear em relação ao tamanho do texto.
+Porém, para determinar sua complexidade, falta determinar a complexidade da
+construção do vetor `MP_shift`. Este vetor pode ser construído a partir de uma
+variação do próprio MP, de modo que teremos uma construção também linear em 
+relação ao tamanho do texto. Daí, a complexidade do algoritmo MP é  `O(n)`.
+
+Para construir `MP_shift`, determinaremos os valores de `border(pat[1..j])` a
+partir de uma variante do algoritmo MP, onde `text == pat`, 
+apresentada a seguir.
+```C++
+vector<int> borders(const string& pat)
+{
+    int m = pat.size();
+    int i = 1, j = 0;
+
+    vector<int> bord(m + 1, -1);    // Inicialmente, bord[j] = -1 para todo j
+
+    while (i <= n + m)
+    {
+        while (i + j < m and pat[j] == text[i + j])
+        {
+            ++j;
+
+            if (bord[i + j] == -1)
+                bord[i + j] = j;
+        }
+
+        i += j - bord[j]; 
+        j = max(0, bord[j]);
+    } 
+
+    return bord;
+}
+```
+
+Vale notar que, no momento das atualizações de `i`  e `j`, ao final do primeiro
+laço, os valores de `bord[j]` já estão devidamente computados, e que `i` 
+inicia em 1, não em zero (`bord[0] = -1`: uma string de tamanho 1 não tem 
+bordas não triviais e o valor -1 faz com que a atualização de `i` seja igual a,
+no mínimo, um).
+
+Contudo, o algoritmo mais comum para o cálculo das bordas é apresentado abaixo.
+Assim como a variação do MP, também é linear em relação ao tamanho de `pat`.
+```C++
+vector<int> borders(const string& pat)
+{
+    int m = pat.size();
+    int t = -1;
+
+    vector<int> bord(m + 1);
+    bord[0] = -1;
+
+    for (int j = 1; j <= m; ++j)
+    {
+        while (t >= 0 and pat[t] != pat[j - 1])
+            t = bord[t];
+
+        ++t;
+        bord[j] = t;
+    }
+
+    return bord;
+}
+```
 
 ### Referências
 
