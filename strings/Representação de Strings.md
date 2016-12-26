@@ -227,12 +227,35 @@ int main()
 Python
 ------
 
-"Lista" de caracteres
+Embora as strings em Python também sejam implementadas através de classes,
+elas podem ser vistas informalmente como listas de caracteres. Para maratonas
+de programação, o módulo `string` do python traz constantes bastantes úteis,
+que trazem listagens de caracteres comuns. O trecho abaixo ilustra algumas delas.
+```Python
+import string
 
-        import string
+a = string.lowercase        // a = 'abcdefghijklmnopqrstuvwxyz'
+b = string.uppercase        // b = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+c = string.letters          // c = a + b
+d = string.digits           // d = '0123456789'
+x = string.hexdigits        // x = '0123456789abcdefABCDEF'
+```
+
+Mesmo que a solução proposta pela equipe seja escrita em outra linguagem,
+estas constantes podem ser facilmente acessadas via terminal, importando o módulo
+e usando o comando (ou função, no Python 3) `print`.
+
+Outra particularidade do Python é que, ao contrário das linguagens C e C++, ele
+suporta índices negativos para strings. Por exemplo, `s[-1]` se refere ao
+último caractere, `s[-2]` ao penúltimo, e assim por diante. Outra notação útil
+é `s[::-1]`, que indica o reverso da string `s` (isto é, `s` lida do fim para o
+começo).
+
+A API para strings em Python contempla ainda muitas outras funções úteis, como
+`strip(), join()` e `split()`, cuja exemplificação foge ao escopo deste texto.
 
 I/O
---
+---
 
 Cada linguagem tem mecanismos apropriados para a leitura e escritas de 
 strings a partir do terminal. Em C, são utilizadas as funções `printf()` e
@@ -333,3 +356,6 @@ CROCHEMORE, Maxime; RYTTER, Wojciech. [Jewels of Stringology: Text Algorithms](h
 DAVID. [A look at std::string implementations in C++](http://info.prelert.com/blog/cpp-stdstring-implementations). Acesso em 22/12/2016.
 
 HALIM, Steve; HALIM, Felix. [Competitive Programming 3](http://cpbook.net/), Lulu, 2013.
+
+PYTHON DOCUMENTATION. [Common string operations](https://docs.python.org/2/library/string.html). Acesso em 26/12/16.
+
