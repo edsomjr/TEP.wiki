@@ -204,6 +204,65 @@ int main()
 }
 ```
 
+**Filtros**
+
+Um **filtro** `f_p : S_N -> S_M` consiste em uma função que gera uma string
+de tamanho `M <= N`, a partir de uma string de tamanho `N`, através da seleção 
+dos `M` caracteres que cujo predicado `p` retorna verdadeiro.
+
+Abaixo segue uma implementação simples que seleciona as vogais de uma string
+dada.
+```C++
+#include <cctype>
+
+bool is_vowel(char c)
+{
+    const string vowels { "aeiou" };
+
+    return vowels.find(tolower(c)) != string::npos;
+}
+
+string filter_vowels(const string& s)
+{
+    string v = "";
+
+    for (auto c : s)
+        if (is_vowel(c))
+            v += c;
+
+    return v;
+}
+```
+
+Outra maneira de implementar o mesmo código é utilizar a função `copy_if()`,
+que tem sintaxe semelhante ao da função `transform()`. A função 
+`remove_copy_if()` tem comportamento análogo, mas copia os caracteres que 
+negarem o predicado.
+```
+#include <iostream>
+#include <algorithm>
+
+using namespace std;
+
+int main()
+{
+    string text { "cesar cipher xyz" };
+    string res;
+
+    copy_if(text.begin(), text.end(), back_inserter(res), [](char c)
+        {
+            const string vowels { "aeiou" };
+
+            return vowels.find(c) != string::npos;
+        }
+    );
+
+    cout << res << endl;
+
+    return 0;
+}
+```
+
 Tabelas de substituição
 -----------------------
 
