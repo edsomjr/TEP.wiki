@@ -208,7 +208,7 @@ int main()
 
 Um **filtro** `f_p : S_N -> S_M` consiste em uma função que gera uma string
 de tamanho `M <= N`, a partir de uma string de tamanho `N`, através da seleção 
-dos `M` caracteres que cujo predicado `p` retorna verdadeiro.
+dos `M` caracteres que cujo predicado `p: A -> Bool` retorna verdadeiro.
 
 Abaixo segue uma implementação simples que seleciona as vogais de uma string
 dada.
@@ -262,6 +262,52 @@ int main()
     return 0;
 }
 ```
+
+Uma **redução** `r_b : S_N -> T` gera um elemento do tipo `T` através da 
+aplicação sucessiva, do operador binário `b`, da esquerda para a direita, em
+cada elemento de `s`, tendo como operador esquerdo inicial o valor passado
+como parâmetro.
+
+Uma implementação direta da redução que soma os dígitos contidos na string
+`s` é dada abaixo.
+```C++
+int sum(const string& s)
+{
+    int s = 0;
+
+    for (auto c : s)
+        s += (c - '0');
+
+    return s;
+}
+```
+
+Em C++, é possível utilizar a função `accumulate()` para reduções. O mesmo 
+código acima pode ser reimplementado da seguinte maneira.
+```C++
+#include <iostream>
+#include <algorithm>
+
+using namespace std;
+
+int main()
+{
+    string text { "12345" };
+
+    int res = accumulate(text.begin(), text.end(), 0, [](int L, int R)
+        {
+            return L + (R - '0');
+        }
+    );
+
+    cout << res << endl;
+
+    return 0;
+}
+```
+
+Observe que o uso das funções `transform(), copy_if()` e `accumulate()` 
+evitam o uso de laços de repetição.
 
 Tabelas de substituição
 -----------------------
