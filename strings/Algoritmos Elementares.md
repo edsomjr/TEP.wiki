@@ -97,7 +97,7 @@ Uma segunda forma de gerar o histograma é utilizar um _array_ estático com
 Esta estratégia permite atualizar/consultar os valores em `O(1)`, mas a 
 identificação dos caracteres com valores diferentes de zero é linear neste
 _array_ (o que, na prática, geralmente não constitui problema).
-```
+```C++
 #include <cstring>
 
 void histogram(int h[256], const string& s)
@@ -131,11 +131,78 @@ void histogram(int h[26], const string& s)
 }
 ```
 
-Conversões para/de inteiros 
----------------------------
-
 Mapas, Filtros e Reduções
 -------------------------
+
+Mapas, filtros e reduções são técnicas de programação funcional que permitem
+alterar os elementos de um vetor, gerar um novo vetor a partir da seleção de
+elementos específicos de um vetor dado ou gerar um único objeto ou elemento a 
+partir dos elementos de um vetor. Sendo uma string um vetor de caracteres,
+estas técnicas podem ser adaptadas para o contexto da manipulação de textos e 
+letras.
+
+**Mapas**
+
+Um **mapa** (ou mapeamento) consiste em uma função `m_f: S_N -> S_N`, onde 
+`S_N` é o conjunto de todas as strings de tamanho `N`. e `f: A -> A` é uma
+função cujo domínio é o alfabeto `A`, tal que se `y = m_f(s)`, então
+`y[i] = f(s[i])`. Em termos mais simples, `m` mapeia cada caractere de `s`
+de acordo com a função `f`.
+
+Por exemplo, se `A` é formado pelas letras alfabéticas maiúsculas e minúsculas
+e `f` é a função `toupper()`, o mapeamento `m_f` tornaria maiúsculas todas as
+letras de uma string `s` dada. Uma implementação possível deste mapeamento é 
+dada abaixo: a função `uppercase()` é utilizada apenas para corrigir o retorno
+da função `toupper()` e tornar o mapeamento reutilizável. O nome `smap` foi
+utilizado apenas para não conflitar com a classe `map` da biblioteca padrão
+do C++.
+```C++
+#include <cctype>
+
+char uppercase(char c)
+{
+    return (char) toupper(c);
+}
+
+void smap(string& s, char (*f)(char))
+{
+    for (size_t i = 0; i < s.size(); ++i)
+        s[i] = f(s[i]);
+}
+```
+
+Outra forma de implementar um mapeamento em C++ é através da função 
+`transform()`, que está declarado na biblioteca `algorithm`. Deve-se atentar, 
+porém, que ela não suporta _arrays_ primitivos,
+apenas containers. Os dois primeiros parâmetros indicam o intervalo a ser
+considerado, o terceiro é o método de inserção no container que conterá o 
+resultado, e o último é um operador unário que recebe um elemento do container
+e retorna outro de mesmo tipo.
+
+Abaixo uma implementação da Cifra de César usando a função `transform()`. 
+Observe o uso de lambda no quarto parâmetro.
+```C++
+#include <iostream>
+#include <algorithm>
+
+using namespace std;
+
+int main()
+{
+    string text { "cesar cipher xyz" };
+    string res;
+
+    transform(text.begin(), text.end(), back_inserter(res), [](char c)
+        {
+            return c == ' ' ? c : (((c - 'a') + 3) % 26) + 'a';
+        }
+    );
+
+    cout << res << endl;
+
+    return 0;
+}
+```
 
 Tabelas de substituição
 -----------------------
