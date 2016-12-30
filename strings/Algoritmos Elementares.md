@@ -263,6 +263,8 @@ int main()
 }
 ```
 
+**Reduções**
+
 Uma **redução** `r_b : S_N -> T` gera um elemento do tipo `T` através da 
 aplicação sucessiva, do operador binário `b`, da esquerda para a direita, em
 cada elemento de `s`, tendo como operador esquerdo inicial o valor passado
@@ -312,6 +314,69 @@ evitam o uso de laços de repetição.
 Tabelas de substituição
 -----------------------
 
+Uma **tabela de substituição** é uma aplicação prática de um mapeamento. Ela
+é definida por uma função `f: A -> A` que mapeia cada caractere do alfabeto `A`
+em outro caractere do mesmo alfabeto. Sistemas criptográficos mais simples
+utilizam tabelas de substituição, como a Cifra de César, já citada, e a 
+criptografia baseada em `xor`.
+
+Abaixo segue um exemplo de criptografia `xor`. A tabela de substituição `table`
+é precomputada e é utilizado um mapeamento para cifrar e decifrar as mensagens.
+
+```C++
+#include <iostream>
+#include <algorithm>
+
+using namespace std;
+
+#define MAX 256
+
+char table[MAX];
+
+void fill_table(char key)
+{
+    for (int i = 0; i < MAX; ++i)
+        table[i] = i ^ key;
+}
+
+string cipher(const string& text)
+{
+    string res;
+
+    transform(text.begin(), text.end(), back_inserter(res), [](char c)
+        {
+            return table[(int) c];
+        }
+    );
+
+    return res;
+}
+
+string decipher(const string& c)
+{
+    return cipher(c);
+}
+
+int main()
+{
+    fill_table(0x3B);
+
+    string message { "Xor cipher example" };
+    string c = cipher(message);
+
+    printf("c =");
+    for (auto t : c)
+        printf(" %02x", t);
+    printf("\n");
+
+    string d = decipher(c);
+
+    printf("d = [%s]\n", d.c_str());
+
+    return 0;
+}
+```
+
 Tokenização
 -----------
 
@@ -333,6 +398,4 @@ HALIM, Steve; HALIM, Felix. [Competitive Programming 3](http://cpbook.net/), Lul
 
 CROCHEMORE, Maxime; RYTTER, Wojciech. [Jewels of Stringology: Text Algorithms](http://site.ebrary.com/lib/univbrasilia/reader.action?docID=10201155), WSPC, 2002.
 
-REFERÊNCIA C
-REFERÊNCIA CPP
-REFERÊNCIA Python
+Inserir referências ao CPPreference (transform(), copy_if(), accumulate()).
