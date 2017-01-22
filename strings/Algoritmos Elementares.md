@@ -476,6 +476,78 @@ _parser_ para tal. Os _parsers_ serão discutidos mais adiante.
 Anagramas
 ---------
 
+**Anagramas** são palavras formadas pelo rearranjo dos caracteres de um 
+conjunto fixo. Por exemplo, "iracema" e "america" são anagramas, enquanto que
+"amora" e "roma" não são anagramas ("roma" tem os mesmo caracteres, mas não a
+mesma quantidade: tem um "a" a menos que "amora").
+
+Para se determinar se determinar se duas strings `s` e `t` são anagramas há 
+dois abordagens possíveis:
+
+1. obter os histogramas de ambas strings e compará-los: caso sejam iguais, as
+strings serão anagramas;
+1. ordenar ambas strings segundo a ordem lexicográfica: se após a ordenação as
+strings são iguais, ambas são anagramas.
+
+Embora seja possível implementar a primeira estratégia em `O(n)`, em geral a 
+segunda abordagem, embora seja `O(n log n)`, resulta num implementação mais
+simples e rápida, se o tamanho das strings for razoável (isto é, até 1 milhão de
+carateres).
+
+Abaixo segue uma implementação, em C++, de uma rotina que determinar se duas
+strings são ou não anagramas, utilizando a segunda estratégia.
+```C++
+#include <algorithm>
+
+bool is_anagram(const string& s, const string& t)
+{
+    string a(s), b(t);
+
+    sort(a.begin(), a.end());
+    sort(b.begin(), b.end());
+
+    return a == b;
+}
+```
+
+Outro problema comum é determinar o número de anagramas distintos que uma
+determinada palavra tem. Segundo a Análise Combinatória, este número é dado
+por um arranjo com repetição: se `s` tem `n` caracteres (`r` deles distintos) e
+`n1, n2, ..., nr` é o número de ocorrências de cada um dos `r` caracteres em 
+`s`, então o número de anagramas distintos `A(s)` de `s` é dado por
+
+        A(s) = n!/(n1!n2!...nr!)
+
+Para listar todos os possíveis anagramas de uma string `s`, pode-se utilizar a
+função `next_permutation()` da biblioteca `algorithm` do C++: ela retorna
+verdadeiro, e modifica a string passada, enquanto houver uma próxima permutação
+distinta de seus caracteres. Deve-se tomar o cuidado, porém, de ordenar a
+string `s` antes das sucessivas chamadas da função `next_permutation()`.
+
+O código abaixo gera todos as 60 possíveis anagramas da palavra "banana".
+```C++
+#include <iostream>
+#include <algorithm>
+
+using namespace std;
+
+int main()
+{
+    string s = "banana";
+    int number = 0;
+
+    sort(s.begin(), s.end());
+
+    do {
+        printf("%02d. %s\n", ++number, s.c_str());
+    } while (next_permutation(s.begin(), s.end()));
+ 
+    printf("%s has %d anagrams\n". s.c_str(), number);
+
+    return 0;
+}
+```
+
 Parsing
 -------
 
