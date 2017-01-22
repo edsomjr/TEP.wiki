@@ -67,8 +67,8 @@ string `s` dada. Por exemplo, para a string `"abacaxi"`, teríamos um histograma
 `h` com 
 
         h['a'] = 4
-        h['b'] = h['c'] = h['i'] = h['x'] = 1
-        h[c] = 0,   c not in "abcix"
+        h['b'] = h['c'] = h['x'] = h['i'] = 1
+        h[c] = 0,   c not in "abcxi"
 
 Há 3 técnicas para a construção de histogramas. A primeira delas é utilizar a
 classe `map` do C++, que permite uma construção bastante intuitiva e fácil de
@@ -380,8 +380,98 @@ int main()
 Tokenização
 -----------
 
-strtok();
+**Tokenização** é o processo de quebra de um texto em palavras, frases, símbolos,
+etc, denominados **tokens**. Para realizar a tokenização, é necessário 
+primeiramente definir precisamente um token, e esta definição depende do 
+contexto onde os tokens serão utilizados.
 
+Uma abordagem simples é definir uma lista de caracteres delimitadores (como 
+espaços em branco, pontuações, etc) e dividir a string a cada ocorrência destes.
+Por exemplo, a frase "O rato roeu a roupa do rei de Roma." seria dividia em 9
+tokens: "O", "rato", "roeu", "a", "roupa", "do", "rei", "de", "Roma".
+
+A linguagem C oferece uma função para tokenização na biblioteca `string.h`, 
+denominada `strtok()`. Ela recebe como primeiro parâmetro um ponteiro para a
+string a ser tokenizada, e como segundo parâmetro uma lista de delimitadores. 
+Ela retorna um ponteiro para o início do próximo token, ou `NULL`, caso não 
+existam mais tokens.
+
+Esta função tem um comportamento incomum, devido três aspectos importantes:
+
+1. ela mantém, internamente, um ponteiro para o início do próximo token. Desta forma, para obter vários tokens de uma mesma string, as chamadas subsequentes à primeira devem receber `NULL` como primeiro parâmetro (este comportamento faz com que esta função não seja segura num contexto _multithread_);
+1. esta função altera o parâmetro de entrada, escrevendo o caractere `\0` nas posições onde são encontrados delimitadores. Assim, se for necessário preservar o conteúdo original da string, deve ser passada uma cópia da mesma como primeiro parâmetro;
+1. a função `strtok()` não retorna tokens vazios (isto é, de tamanho zero).
+
+O código abaixo ilustra o uso desta função para extrair os tokens de um CPF.
+```C
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char cpf[] = "123.456.789-10";
+    char *token = NULL;
+
+    token = strtok(cpf, ".");
+    printf("token = [%s]\n", token);    /* token = "123" */
+
+    token = strtok(NULL, ".");
+    printf("token = [%s]\n", token);    /* token = "456" */
+
+    token = strtok(NULL, "-");
+    printf("token = [%s]\n", token);    /* token = "798" */
+
+    token = strtok(NULL, "\0");
+    printf("token = [%s]\n", token);    /* token = "10" */
+
+    printf("cpf = %s\n", cpf);          /* cpf = "123" */
+
+    return 0;
+}
+```
+
+A mesma biblioteca oferece uma versão _thread safe_ de `strtok()`, denominada
+`strtok_r()`. Nesta versão, há um terceiro parâmetro, que é utilizado para
+memorizar a posição do próximo token.
+
+Em C++, a função `getline()` da biblioteca `string` pode ser utilizada para 
+tokenização. Ela recebe como primeiro parâmetro um fluxo de entrada (`cin`, 
+um arquivo, um fluxo de caracteres, etc), como segundo parâmetro a string
+que conterá o token identificado e, como terceiro parâmetro, o caractere
+delimitador (se omitido, o caractere `\0` será considerado o delimitador). 
+Esta função é útil quando há apenas um delimitador e os tokens
+são lidos diretamente da entrada.
+
+O código de extração de tokens do CPF por ser reescrito em C++ da seguinte forma:
+```C++
+#include <iostream>
+#include <sstream>
+
+using namespace std;
+
+int main()
+{
+    istringstream is("123.456.789-10");
+    string token;
+
+    getline(is, token, '.');
+    cout << token << endl;      // token = "123";
+
+    getline(is, token, '.');
+    cout << token << endl;      // token = "456";
+
+    getline(is, token, '-');
+    cout << token << endl;      // token = "789";
+
+    getline(is, token);
+    cout << token << endl;      // token = "10";
+
+    return 0;
+}
+```
+
+Para processos de tokenização mais elaborados pode ser necessário escrever um
+_parser_ para tal. Os _parsers_ serão discutidos mais adiante.
 
 Anagramas
 ---------
@@ -399,3 +489,6 @@ HALIM, Steve; HALIM, Felix. [Competitive Programming 3](http://cpbook.net/), Lul
 CROCHEMORE, Maxime; RYTTER, Wojciech. [Jewels of Stringology: Text Algorithms](http://site.ebrary.com/lib/univbrasilia/reader.action?docID=10201155), WSPC, 2002.
 
 Inserir referências ao CPPreference (transform(), copy_if(), accumulate()).
+
+WIKIPEDIA. Tokenization [https://en.wikipedia.org/wiki/Tokenization_(lexical_analysis)], Acesso em 22/01/17.
+
