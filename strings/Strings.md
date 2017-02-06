@@ -1,47 +1,102 @@
-1. Contextualização
+Sequências de caracteres, ou _strings_, constituem uma maneira natural de
+representar informações. As strings aparecem em diversas áreas além da 
+computação, como a Biologia (estudo das moléculas e DNA), Letras (ortografia, 
+sintaxe e morfologia), Criptografia (codificação e decodificação de mensagens), 
+dentre outras.
 
-* sequências de caracteres, ou _strings_, constituem uma maneira natural de
-representar informações.
-* As strings aparecem em diversas áreas além da computação, como a Biologia
-(estudo das moléculas e DNA), Letras (ortografia, sintaxe e morfologia),
-Criptografia (codificação e decodificação de mensagens), etc
-* O algoritmo fundamental, _pattern matching_, é usado para localizar 
-informações em um texto, tem importância, na teoria dos algoritmos, semelhante
-à dada aos algoritmos de ordenação.
-* Várias ferramentas do UNIX lidam com textos (grep, cat, more, less, sed, diff), seja para
-_string matching_, exibição, busca, identificação, filtragem, manipulação, etc
-* Padrões podem ser exatos, ou escrito em uma representação que utiliza 
-caracteres especiais para marcar padrões ou repetições, denominado **regex** 
-(_regular expressions_).
-* A linguagem **awk** (Aho, Weinberger, Kernighan) é interamente baseada em
+O algoritmo fundamental para o estudo e entendimento de _strings_ é o 
+_pattern matching_, que consiste na localização informações (padrões) em um texto
+(_string_). A importância do _pattern matching_ para o estudo das _strings_
+equivale à importância dos algoritmos de ordenação no estudo de algoritmos.
+
+Os padrões a serem localizados podem ser exatos, ou escritos em uma 
+representação que utiliza caracteres especiais para marcar sequências ou 
+repetições, denominada **regex** (_regular expressions_).  A linguagem **awk** 
+(Aho, Weinberger, Kernighan) é interamente baseada em
 expressões regulares e é focada na manipulação de strings.
-* Definições
 
-1. Alfabeto: conjunto finito de símbolos `A`;
-1. Letras, caracteres ou símbolos: elementos de `A`;
-1. Textos, palavras ou strings: sequência ordenada `s` de elementos de `A`;
-1. Tamanho de uma string: número de elementos na sequência `s` (notação `|s|`;
-1. `i`-ésimo elemento da string: elemento que ocupa a posição `i` da sequência. Notação: `s[i]`;
-1. Intervalo: subsequência de `s`. Notação: `s[i..j] = s[i]s[i+1]...s[j]`. Observação: `|s[i..j]| = j - i + 1`;
-1. Substring: string `b`, com `|b| = n`, tal que `b' = s[i+1..i+n]` para algum inteiro `i`;
-1. Subsequência: um string `a` obtida a partir da remoção de zero ou mais elementos de `s` (não necessariamente consecutivos). Notação: `a = s[i1]s[i2]...s[im]`,
-onde `i1, i2, ..., im` é uma sequência crescente de índices de `s`;
-1. Problema fundamental: dada uma string `P`, que representa um padrão, determinar se `p` ocorre ou não em `s`. Este é um problema de decisão (a resposta é
-booleana) e, em geral, `|P| <= |s|`. Notação: `MATCH(P, s)`.
-1. Período: o período de uma string `s` é um inteiro `p, 0 <= p <= |s|` tal que
-`s[i] = s[i + p]`, para todo `i = {1, ..., |x| - p}`. Para qualquer string, `|s|` é um período, de modo que pode se denotar `period(s)` o menor período de `s`, e dizer que `s` é periódica se `period(sO <= |x|/2`.
-1. Borda: a borda de um string `s` é uma substring `B` de `s` que é, simultaneamente, um prefixo (`B = s[1..|B|]`) e um sufixo (`B = s[(|s| - |B|)..|s|]`) de `s`;
-1. Como um string vazia (`|s| = 0`) e a própria string `s` são sempre bordas de `s`, definimos `border(s)` a mais longa dentre as bordas não-triviais (isto é, não vazias, nem a própria string) de `s`;
-1. O período `0 < p <= |s|` de `s` pode ser caracterizado por 3 condições equivantes:
-    * `s` é substring de alguma string `y^k`, com `|y| = p` e `k > 0`;
-    * `s` pode ser escrito na forma `(uv)^k` com `|uv| = p`, onde `v` é uma string não nula e `k > 0`;
-    * para strings `y, z, w`, `s = yw = wz` e `|y| = |z| = p`.
+O ambiente UNIX dispõe de várias ferramentas para textos (`grep`, `cat`, `more`, 
+`less` `sed`, `diff`, etc), que permitem _pattern matching_, exibição, busca, 
+identificação, filtragem, manipulação, dentre outros. Estas ferramentas podem
+ser utilizadas isoladamente
+ou em conjunto, oferecendo uma grande gama de opções aos seus usuários.
+
+Definições
+----------
+
+Um **alfabeto** `A` é um conjunto finito de símbolos. Os elementos de um alfabeto
+`A` são denominados **letras**, **caracteres** ou **símbolos**. Exemplos de
+alfabeto comumente utilizados são as letras maiúsculas e minúsculas, os dígitos
+decimais e a tabela ASCII.
+
+Uma _string_ `s` (ou **texto** ou **palavra**) é uma sequência ordenada 
+`s = {a1, a2, ..., aN}` de caracteres `ai` de um dado alfabeto `A`. O `i`-ésimo
+termo de `s` também é denotado por `s[i]`. O número `N` de elementos da 
+sequência `s` pode ser notado como `|s|`.
+
+Um **intervalo** é uma subsequência contígua `s[i..j] = s[i]s[i+1]...s[j]` de 
+elementos de `s`. Observe que `|s[i..j]| = j - i + 1`. Uma **substring** `b` de
+`s`, com `|b| = M`, é uma string `b` tal que `b = s[i+1..i+M]` para algum 
+inteiro `i`.
+
+Uma **subsequência** `a = s[i1]s[i2]...s[iM]` de uma _string_ `s` pode ser 
+obtida a partir da 
+remoção de zero ou mais elementos de `s`, não necessariamente consecutivos.
+Os inteiros `i1, i2, ..., iM` formam uma sequência crescente de índices de `s` 
+(isto é, `iu < iv` para `u < v`).
+
+Um **prefixo** de uma string `s` é uma substring `px`, de tamanho
+`|px| = M`, tal que `px = s[1..M]`; um **sufixo** `sx` de `s`, de tamanho 
+`|sx| = T`, é uma substring de `s` tal que `sx = s[(N - T + 1)..N]`, onde 
+`|s| = N`. Uma **borda** `B` de uma string `s` é uma substring que é, 
+simultaneamente, prefixo e sufixo de `s`. Por exemplo, as strings 
+`"ame", "rica"` e `"a"` são exemplos de prefixo, sufixo e borda da string
+`"america"`.
+
+Uma vez que a string **vazia** (isto é, `|s| = 0`) e a própria string `s` são 
+sempre bordas (triviais) de `s`, define-se `border(s)` como a mais longa 
+(de maior tamanho) dentre as bordas de `s` que são distintas da própria string
+`s`. 
+
+O **período** de uma string `s` é um inteiro `p, 0 < p <= |s|` tal que
+`s[i] = s[i + p]`, para todo `i = {1, ..., |s| - p}`. Para qualquer string, 
+`|s|` é um período, de modo que define-se 
+`period(s)` como o menor período de `s`. A _string_ `s` é dita
+**periódica** se `period(s) <= |s|/2`. Por exemplo, para as strings 
+`s1 = "marítima", s2 = "ticotico"` e `s3 = "Brasilia"`, temos `period(s1) = 6, 
+period(s2) = 4` e `period(s3) = 8`; dentre as três, apenas `s2` é períodica.
+
+Os diferentes períodos de uma mesma string `s` se relacionam de uma maneira
+não trivial, que pode ser expressa pelos dois lemas a seguir:
 
 **Lema da Periodicidade.** Sejam `p` e `q` dois períodos de uma string `s`. Se
 `p + q < |s|`, então `mdc(p, q)` também é período de `s`.
 
 **Lema Forte da Periodicidade.** Sejam `p` e `q` dois períodos de uma string `s`. Se 
 `p + q - mdc(p, q) <= |s|`, então `mdc(p, q)` também é período de `s`.
+
+Há uma interessante relação entre bordas e períodos: a sequência
+
+        |s| - |border(s)|, |s| - |border^2(s)|, ..., |s| - |border^k(s)|
+
+é a sequência crescente de todos os possíveis períodos de `s`, onde `k` é o 
+menor inteiro positivo tal que `border^k(s)` é uma string vazia. Por exemplo,
+para a string `s = "teteatete"`, temos `|s| = 9` e
+
+        border(s) = "tete"
+        border^2(s) = border("tete") = "te"
+        border^3(s) = border("te") = "",
+
+os quais formam a sequência de períodos 9 - 4 = 5, 9 - 2 = 7, 9 - 0 = 9.
+
+O problema fundamental de _strings_ é o _pattern matching_: dada uma string `P`, 
+que representa um padrão, determinar se `P` ocorre ou não em `s`. O 
+_pattern matching_ é um problema de decisão, isto é, a resposta é booleana: o
+padrão ocorre ou não. Em geral, `|P| <= |s|`. Uma notação possível é  
+`MATCH(P, s)`.
+
+Strings Notáveis
+----------------
 
 1. Strings de Fibonacci: `Fib-n`, com `n >= 0`, é dada por
 
@@ -110,25 +165,10 @@ vez. Seja `a1a2...aN` a sequência de arestas do ciclo de Euler. Temos que
 
         a1a2..aNa1a2...ak-1
 
-Strings não-ASCII
------------------
-
-página 12
-
-1. Algoritmos de Busca
-1. Árvores de Suffixos
-1. Subword graphs
-1. Algoritmos relacionados à ordenação
-1. Simetrias e Repetições
-1. Compressão
-1. Automatos
-1. Matching aproximado, por amostragem e duelo, bidimensionais
-1. Periodicidade bidimensional
-1. Algoritmos paralelos
-1. Outros
-
 ### Referências
 
 HALIM, Steve; HALIM, Felix. [Competitive Programming 3](http://cpbook.net/), Lulu, 2013.
 
 CROCHEMORE, Maxime; RYTTER, Wojciech. [Jewels of Stringology: Text Algorithms](http://site.ebrary.com/lib/univbrasilia/reader.action?docID=10201155), WSPC, 2002.
+
+WIKIPEDIA. [ASCII](https://pt.wikipedia.org/wiki/ASCII), acesso em 06/02/2017.
