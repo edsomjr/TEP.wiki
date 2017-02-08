@@ -548,11 +548,94 @@ int main()
 }
 ```
 
-Parsing
--------
+<!-- Parsing: adicionar quando possível -->
 
 Expressões Regulares
 --------------------
+
+Como dito na introdução, expressões regulares (_regular expressions_ ou _regex_)
+são uma representação que utiliza símbolos especiais para marcar sequências de
+caracteres ou repetições. As regex são uma forma compacta e poderosa de 
+representar textos e padrões, mas sem o devido cuidado pode levar a _bugs_
+sutis relacionados a falsos positivos (o texto identificado não é o desejado) e
+a falsos negativos (textos desejados não são identificados).
+
+Abaixo uma breve descrição das principais características das regexes:
+
+1. cada caractere na regex corresponde ao mesmo caractere no texto;
+1. existem combinações especiais de caracteres para corresponder à sequências de
+caracteres: por exemplo, `\d` corresponde a qualquer um dos dez dígitos
+decimais, `\D` a qualquer caractere exceto os dez dígitos decimais;
+1. o caractere `.` é o coringa: ele representa qualquer caractere. O ponto
+final é representado pela sequência `\.`;
+1. um conjunto de caracteres válidos para o padrão pode ser representado 
+por meio de colchetes. Por exemplo, a notação `[abc]` significa ou `a`, ou
+`b`. ou `c`. Se os caracteres são consecutivos, esta notação pode ser abreviada
+com o uso do símbolo `-`. Por exemplo, `[0-9]` tem o mesmo significado que
+`\d`;
+1. a notação de colchetes pode ser usada para excluir caracteres, se 
+usada com conjunto com o símbolo `^`. Por exemplo, a notação `[^abc]` significa
+"todos os caracteres, exceto `a`, `b` e `c`";
+1. a sequência `\w` corresponde aos caracteres alfanuméricos `[a-zA-Z0-9_]`;
+1. Sequências especiais de caracteres podem ser usadas para representar 
+repetições de caracteres ou padrões:
+    1. um número entre chaves após o caractere/padrão indica o número de repetições ou as quantidades válidas de repetições. Por exemplo, `a{5}` significa o mesmo que `aaaaa`; `a{1-3}` indica "de um a três caracteres `a`"; `[abc]{2}` indica dois caracteres seguidos dentres os indicados no colchete;
+    1. o caractere `*` significa "zero ou mais repetições"; o caractere `+` 
+significa "uma ou mais repetições";
+    1. o símbolo `?` significa que o caractere ou padrão é opcional, isto é, que pode ou não ocorrer no texto. O caractere `'?'` pode ser representado pela sequência de escape `\?`;
+    1. a sequẽncia `\s` indica espaços em branco (`' ', '\t', '\r', '\n'`);
+    1. os símbolos `^` e `$` representam, respectivamente, o início e o fim do texto;
+    1. parêntesis podem ser utilizados para armazenar trechos do texto que correspondem à expressão entre parêntesis para posterior uso. Eles podem ser aninhados;
+    1. o símbolo `|` pode ser utilizado como **ou** lógico para separar grupos de padrões possíveis: a expressão `(abc|123)` significa "ou `a, b, c` ou `1, 2, 3`.
+
+Algumas linguagens de programação, como Java e Python, tem suporte nativo para
+expressões regulares. A linguagem C++ incorporou suporte às regexes a partir
+da versão C++11, embora nem todas as implementações suportem ainda estas
+funcionalidades (por exemplo, ainda não há suporte no g++), e com padrão de 
+sintaxe distinta das outras duas linguagens já citadas.
+
+Abaixo um exemplo de um código Java que ilustra a identificação de um CPF:
+```Java
+public class Main {
+
+    public static void main(String[] args) {
+
+        String regex = "(\\d{3}\\.){2}\\d{3}-\\d{2}";
+        String cpf = "123.456.789-10";
+
+        System.out.println(cpf.matches(regex));     // true
+
+        String text = "12345678910";
+
+        System.out.println(text.matches(regex));     // false
+
+        text = "123-456-789-10";
+
+        System.out.println(text.matches(regex));     // false
+
+        text = "123.456.789-1";
+
+        System.out.println(text.matches(regex));     // false
+
+        text = "23.456.789-10";
+
+        System.out.println(text.matches(regex));     // false
+    }
+}
+```
+
+Outros métodos úteis de strings Java que podem ser utilizados com as 
+expressões regulares são o método `replaceAll()` (que substituem os matches das
+regexes pelo texto dado), `trim()` (remove os espaços antes e depois do texto) 
+e `split()` (que tokeniza a string a partir dos marcadores informados).
+
+### Exercícios
+
+<!--- 325 - Regex -->
+
+1. UVA
+    1. [325 - Identifying Pascal Real Constants](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&category=24&page=show_problem&problem=261)
+
 
 ### Referências
 
@@ -561,6 +644,8 @@ HALIM, Steve; HALIM, Felix. [Competitive Programming 3](http://cpbook.net/), Lul
 CROCHEMORE, Maxime; RYTTER, Wojciech. [Jewels of Stringology: Text Algorithms](http://site.ebrary.com/lib/univbrasilia/reader.action?docID=10201155), WSPC, 2002.
 
 Inserir referências ao CPPreference (transform(), copy_if(), accumulate()).
+
+REGEXONE. [Lesson 1: An Introduction, and the ABCs](https://regexone.com/)
 
 WIKIPEDIA. Tokenization [https://en.wikipedia.org/wiki/Tokenization_(lexical_analysis)], Acesso em 22/01/17.
 
