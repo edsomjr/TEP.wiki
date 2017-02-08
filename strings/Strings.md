@@ -110,7 +110,7 @@ como
 
 onde a expressão `Fib-(n-1)Fib-(n-2)` significa a concatenação das últimas duas
 strings de Fibonacci. Por exemplo, `Fib-3 = "ab", Fib-4 = "aba"` e
-`Fib-5 = "abaab".
+`Fib-5 = "abaab"`.
 
 Há 3 fatos notáveis a respeito das strings de Fibonacci:
 
@@ -123,14 +123,13 @@ maiores informações.
 
 ### Prefixos de Thue-Morse
 
-são os prefixos `T(n)` da string infinita `T_\infty`
-definida da seguinte maneira: a contagem inicia em zero, e `g(k)` é o número
-de 1s na representação binária de `k`. Daí
+Considere a string infinita `T_\infty`, definida da seguinte maneira, onde
+`g(k)` é o número de 1s na representação binária do inteiro positivo `k`. Daí
 
         T_\infty(k) = a, se g(k) é par
         T_\infty(k) = b, caso contrário
 
-Assim as strings de Thue-Morse `T(n)` são os prefixos de `T_\infty` de tamanho
+Os **prefixos de Thue-Morse** `T(n)` são os prefixos de `T_\infty` de tamanho
 `2^n`. Exemplos:
 
         T(1) = ab
@@ -139,45 +138,60 @@ Assim as strings de Thue-Morse `T(n)` são os prefixos de `T_\infty` de tamanho
         T(4) = abbabaabbaababba
 
 Estas strings são livres de _overlaps_, isto é, não existe nenhuma string não
-vazia `x` que ocorre em duas posições distintas com distância entre estas
-posições menor do que `|x|`. Também são livre de quadrados: não existe um
-string `x` tal que `xx` seja substring de `T(n)`.
+vazia `s` que ocorre em duas posições distintas de `T(n)` com distância entre 
+estas posições menor do que `|s|`. Também são livre de quadrados: não existe um
+string `s` tal que a concatenação de `s` consigo mesma `ss` seja substring de 
+`T(n)`.
 
-1. **Palavras binárias Pn**: a palavra `Pn` é dada pela `n`-ésima linha do triângulo de Pascal módulo 2, isto é, `Pn(i) = binom(n, i) mod 2`. Exemplos:
+## Palavras binárias Pn
 
-        P0 = 1
-        P1 = 1 1
-        P2 = 1 0 1
-        P3 = 1 1 1 1
-        P4 = 1 0 0 0 1
+A **palavra binária** `Pn` é obtida a partir da `n`-ésima linha do triângulo de 
+Pascal, onde seu `i`-ésimo caractere é dado por `Pn(i) = binom(n, i) mod 2`. 
+As primeias 5 palavras binárias `Pn` são
 
-O número de 1s em `Pn` é igual a `2^g(n)`.
+        P0 = "1"
+        P1 = "11"
+        P2 = "101"
+        P3 = "1111"
+        P4 = "10001"
 
-1. String de dígitos: considere a string infinita `W` composta pela representação decimal dos números naturais consecutivos, isto é,
+O número de ocorrências do caractere '1' em `Pn` é igual a `2^g(n)`, onde
+`g(k)` tem a mesma definição dada anteriormente nos prefixos de Thue-Morse.
+
+### String de dígitos 
+
+Considere a string infinita `W` composta pela representação decimal dos números 
+naturais consecutivos, isto é,
 
         W = 0123456789101112131415161718192021222324252627282930...
 
-Seja `Wn` o prefixo de `w` de tamanho `n`. Defina, para uma string `x`, a
-função `occ_n(x)`, que computa o número de ocorrências de `x` em `Wn`. Para quaisquer duas strings `x, y` de mesmo tamanho, `lim_{n\to\infty} (occ_n(x)/occ_n(y)) = 1`. Esta propriedade dá um sentido "randômico" a esta sequência.
+Seja `Wn` o prefixo de `w` de tamanho `n`. Defina, para uma string `s`, a
+função `occ_n(s)`, que computa o número de ocorrências de `s` em `Wn`. Para 
+quaisquer duas strings `s, t` de mesmo tamanho, 
+`lim_{n\to\infty} (occ_n(s)/occ_n(t)) = 1`. Esta propriedade dá um sentido 
+"randômico" a esta sequência.
 
-1. Strings de Bruijin: seja `A = {a, b}`. Existem `2^k` strings de tamanho `k`
+### Strings de Bruijin 
+
+Seja `A = {a, b}`. Existem `2^k` strings de tamanho `k`
 formadas por elementos de `A`. Uma pergunta natural que surge é: qual é o
-comprimento mínimo `gamma(k)` de um string que contém todas estas substrings.
+comprimento mínimo `gamma(k)` de uma string que contenha todas estas substrings?
 
 Um limite superior é `gamma(k) = 2^k + k - 1` (pois qualquer string menor não
 teria `2^k` substrings de tamanho `k`. Efetivamente, `gamma(k) = 2^k + k - 1`.
-Esta string é denominada "de Bruijin".
+Uma string com este tamanho, contendo todas as substrings de tamanho `k` 
+formadas por elementos de `A` é denominada **string de Bruijin**.
 
 Há uma relação entre strings de Bruijin e ciclos de Euler. Seja `G_k` um grafo
 cujos vértices são strings de tamanho `k - 1` e, para qualquer substring
 `x = a1a2...ak-1` temos duas arestas direcionadas:
 
-        a1a2..ak-1 --(a)--> a2a3..ak-1a e
+        a1a2..ak-1 --(a)--> a2a3..ak-1a
         a1a2..ak-1 --(b)--> a2a3..ak-1b
 
 Este grafo tem um ciclo de Euler direcionado, que contém cada aresta uma única
 vez. Seja `a1a2...aN` a sequência de arestas do ciclo de Euler. Temos que
-`N = 2^k`. A sequência abaixo forma uma string de Buijin:
+`N = 2^k`. A sequência abaixo forma uma string de Bruijin:
 
         a1a2..aNa1a2...ak-1
 
