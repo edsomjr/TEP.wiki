@@ -198,6 +198,67 @@ vector<int> borders2(const string& pat)
 }
 ```
 
+
+Algoritmo de Knuth-Morris-Pratt
+-------------------------------
+
+O algoritmo de Morris-Pratt tem como invariante
+
+        inv(i, j) = (pat[1..j] = text[i + 1, i + j + 1]),
+
+que permite os saltos seguros e que leva a complexidade `O(n + m)`. Contudo,
+este invariante pode ser melhorada, ao se incorporar a propriedade da diferença,
+isto é,
+
+        inv2(i, j) = (pat[1..j] = text[i + 1, j + 1]) and (pat[j + 1] != text[i + j + 1]
+    
+Para entender o porque da melhora, considere o seguinte exemplo: seja
+`pat = "abcabc"` e `text = "abcabdabc"`. Os 5 primeiros caracteres de ambos
+coincidem, e a diferença ocorre no sexto caractere: `pat[5] = 'c' != text[5] = 'd'`. Mas `border[5] = 2 ("ab")`, o que deslocaria a próxima comparação para 
+`pat[2]` e `text[5]`. Contudo, esta comparação é idêntica a anterior, pois a
+borda "ab" não é própria, isto é, o próximo caractere ('c') gera uma nova
+borda "abc". A contribuição de Knuth para o algoritmo de Morris-Pratt é essa:
+incorporar a propriedade da diferença e definir as **bordas estritas**, onde
+o próximo caractere não gera uma nova borda.
+
+Ao definirmos `Strong_Bord[j]` como o menor inteiro `k` que satisfaz a condição
+
+        `cond(j, k) = (pat[1..k] é sufixo próprio de pat[1..j]) and
+            (pat[k + 1] != pat[j + 1])
+
+(ou -1, caso não exista tal inteiro) e
+
+        KMP_Shift[j] = j - Strong_Bord[j],
+
+a implementação do KMP é praticamente idêntica ao do MP:
+```C++
+int KMP(const string& text, const string& pat)
+{
+    int n = text.size();
+    int m = pat.size();
+    int i = 0, j = 0, occ = 0;
+
+    vector<int> bords = strong_borders(pat);
+
+    while (i <= n - m)
+    {
+        while (j < m and pat[j] == text[i + j])
+            ++j;
+
+        if (j == m)
+            ++occ;
+
+        int KMP_shift = j - strong_bords[j];
+
+        i += KMP_shift;
+        j = max(0, j - KMP_shift);
+    } 
+
+    return occ;
+}
+```
+
+
 ### Referências
 
 HALIM, Steve; HALIM, Felix. [Competitive Programming 3](http://cpbook.net/), Lulu, 2013.
