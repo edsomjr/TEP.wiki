@@ -21,7 +21,7 @@ Busca Completa
 A busca completa compara cada uma das `n - m + 1` substrings de tamanho `m` de
 `text` com `pat`, reportando cada igualdade. Como a comparação tem complexidade
 `O(m)` e o número de substrings é `O(n)`, temos um algoritmo com complexidade
-quadrática `O(mn)`.
+`O(mn)`.
 
 Uma possível implementação em C++ é ilustrada abaixo.
 
@@ -94,7 +94,9 @@ int MP(const string& text, const string& pat)
     int m = pat.size();
     int i = 0, j = 0, occ = 0;
 
-    while (i <= n + m)
+    vector<int> bords = borders(pat);
+
+    while (i <= n - m)
     {
         while (j < m and pat[j] == text[i + j])
             ++j;
@@ -102,8 +104,10 @@ int MP(const string& text, const string& pat)
         if (j == m)
             ++occ;
 
-        i += MP_shift[j];
-        j = max(0, j - MP_shift[j]);
+        int MP_shift = j - bords[j];
+
+        i += MP_shift;
+        j = max(0, j - MP_shift);
     } 
 
     return occ;
@@ -129,16 +133,19 @@ Para construir `MP_shift`, determinaremos os valores de `border(pat[1..j])` a
 partir de uma variante do algoritmo MP, onde `text == pat`, 
 apresentada a seguir.
 ```C++
-vector<int> borders(const string& pat)
+// Computa o tamanho das bordas de pat: bord[j] é o tamanho da borda da
+// substring pat[0..(j-1)]
+vector<int>
+borders(const string& pat)
 {
     int m = pat.size();
     int i = 1, j = 0;
 
     vector<int> bord(m + 1, -1);    // Inicialmente, bord[j] = -1 para todo j
 
-    while (i <= n + m)
+    while (i < m + 1)
     {
-        while (i + j < m and pat[j] == text[i + j])
+        while (i + j < m and pat[j] == pat[i + j])
         {
             ++j;
 
@@ -149,6 +156,11 @@ vector<int> borders(const string& pat)
         i += j - bord[j]; 
         j = max(0, bord[j]);
     } 
+
+    // Ajuste para compatibilidade entre os dois algoritmos de borda
+    for (int i = 1; i <= m; ++i)
+        if (bord[i] == -1)
+            bord[i] = 0;
 
     return bord;
 }
@@ -163,7 +175,9 @@ no mínimo, um).
 Contudo, o algoritmo mais comum para o cálculo das bordas é apresentado abaixo.
 Assim como a variação do MP, também é linear em relação ao tamanho de `pat`.
 ```C++
-vector<int> borders(const string& pat)
+// Computa o tamanho das bordas de pat: bord[j] é o tamanho da borda da
+// substring pat[0..(j-1)]
+vector<int> borders2(const string& pat)
 {
     int m = pat.size();
     int t = -1;

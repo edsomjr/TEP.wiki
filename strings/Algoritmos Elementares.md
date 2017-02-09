@@ -632,10 +632,11 @@ e `split()` (que tokeniza a string a partir dos marcadores informados).
 ### Exercícios
 
 <!--- 325 - Regex -->
+<!--- 576 - Regex/split/replaceAll/count -->
 
 1. UVA
     1. [325 - Identifying Pascal Real Constants](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&category=24&page=show_problem&problem=261)
-
+    1. [576 - Haiku Review](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&category=24&problem=517&mosmsg=Submission+received+with+ID+18747969)
 
 ### Referências
 
