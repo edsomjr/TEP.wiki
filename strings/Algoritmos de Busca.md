@@ -15,6 +15,9 @@ conceitualmente divididos em duas etapas:
 1. **busca**, onde se determina a primeira (ou todas) ocorrência(s) de `pat` em 
 `text`.
 
+Um outro algoritmo de busca, baseado no uso de funções _hash_, é o algoritmo
+de Rabin Karp.
+
 Busca Completa
 --------------
 
@@ -258,6 +261,43 @@ int KMP(const string& text, const string& pat)
 }
 ```
 
+Para o cálculo das bordas estritas basta observar que uma borda estrita é uma
+borda cujo próximo caractere do prefixo e do sufixo diferente. Caso estes
+caracteres sejam iguais, a borda estrita então deve ser avaliada novamente
+no prefixo encontrado. 
+
+Abaixo segue uma implementação em C++ para o cálculo das 
+bordas estritas, que é uma variação do segundo algoritmo de bordas apresentado
+para o algoritmo de Morris-Pratt. Atente ao fato de que a primeira condição
+do `if` (isto é, `j == m`) subentende um caractere sentinela concatenado ao 
+final do padrão.
+
+```C++
+vector<int>
+strong_borders(const string& pat)
+{
+    int m = pat.size();
+    int t = -1;
+
+    vector<int> sbord(m + 1);
+    sbord[0] = -1;
+
+    for (int j = 1; j <= m; ++j)    // t é igual a bord[j - 1]
+    {
+        while (t >= 0 and pat[t] != pat[j - 1])
+            t = sbord[t];
+
+        ++t;
+
+        if (j == m or pat[t] != pat[j])
+            sbord[j] = t;
+        else
+            sbord[j] = sbord[t];
+    }
+
+    return sbord;
+}
+```
 
 ### Referências
 
