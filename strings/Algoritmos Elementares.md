@@ -238,7 +238,7 @@ Outra maneira de implementar o mesmo código é utilizar a função `copy_if()`,
 que tem sintaxe semelhante ao da função `transform()`. A função 
 `remove_copy_if()` tem comportamento análogo, mas copia os caracteres que 
 negarem o predicado.
-```
+```C++
 #include <iostream>
 #include <algorithm>
 

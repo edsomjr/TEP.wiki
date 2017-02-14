@@ -299,6 +299,190 @@ strong_borders(const string& pat)
 }
 ```
 
+Algoritmo de Karp-Rabin
+-----------------------
+
+O algoritmo de Karp-Rabin é baseado no uso de funções _hash_ para a comparação
+entre strings. Uma função _hash_ é uma função `f: A -> B` entre dois conjuntos 
+`A` e `B` com as seguintes propriedades:
+
+1. `f(a)` pode ser computada "eficientemente" para todos elementos `a` de `A`;
+2. é altamente provável que `f(x) != f(y)` se `x != y`.
+
+Vale observar mais atentamente a segunda propriedade: sendo função, temos que
+`f(x) != f(y)` implica em `x != y`. Porém, a definição de funções não veda a
+possibilidade de termos `f(x) = f(y)` com `x != y`. Esta situação é denominada
+**colisão**, e uma boa função _hash_ tem uma baixa probabilidade de ocorrência
+de colisões. Se `f` for construída de tal forma que não exista a possibilidade
+de colisões, a função `f` é dita uma função de _hash_ perfeita.
+
+No contexto de strings, o conjunto `A` é o conjunto `S` de todas as strings 
+possíveis de um alfabeto fixo, e `B` é, em geral, o conjunto dos números 
+inteiros.
+
+A ideia central do algoritmo de Karp-Rabin é computar o hash `f(pattern)` do
+padrão e compará-lo com os _hashes_ `f(text[i+1..i+m]` de todas as `n - m + 1`
+substrings de tamanho `m` de `text` (`n = |text|, m = |pattern|`). Contudo,
+o algoritmo necessita de uma propriedade adicional para `f`: `f(i+2..i+m+1)` deve
+ser "facilmente computável" a partir de `f(i+1..i+m)`. Por conta desta 
+propriedade o algoritmo de Karp-Rabin também é conhecido como _rolling hash_.
+
+Um exemplo de _hash_ com as três propriedades necessárias é o seguinte: 
+considere o alfabeto `A` e seja `id(a)` um inteiro entre 1 e `|A|` que 
+representa o índice (posição) do caractere `a` em `A`. Seja
+
+        f: S -> Z(p)
+            s -> f(s[1..m]) = (id(s[m]) + id(s[m-1])*(|A| + 1) + ... +  id(s[1])*(|A| + 1)^{m-1}) % p 
+
+onde `p` é um número primo. Se `t = s[2..m+1]` então
+
+        f(t) = f(s[2..m+1]) 
+        = (id(s[m+1]) + id(s[m])*(|A| + 1) + ... +  id(s[2])*(|A| + 1)^{m-1}) % p 
+        = ((f(s) - id(s[1])*(|A| + 1)^{m-1})*(|A| + 1) + id(s[m + 1]) % p 
+
+Assim, `f(s[2..m+1])` pode ser obtido a partir de `f(s[1..m])` em `O(1)` se
+o valor de `(|A|+1)^{m-1}` for precomputado.
+
+Uma implementação possível desta função em C/C++ é dada a seguir, com um 
+exemplo de seu uso.
+```C++
+#include <iostream>
+
+using namespace std;
+using ll = long long;
+
+// res = a^n (mod p)
+ll fast_mod_exp(ll a, ll n, ll p)
+{
+    ll res = 1, base = a;
+
+    while (n)
+    {
+        if (n & 1)
+        {
+            res *= base;
+            res %= p;
+        }
+
+        base *= base;
+        base %= p;
+
+        n >>= 1;
+    }
+
+    return res;
+}
+
+const string A { "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789" };
+const ll size = A.size();
+const ll P = 1000000007;    // P = 10^9 + 7
+
+ll idA(char c)
+{
+    return A.find(c);
+}
+
+// res = f(s[pos..pos + m - 1]), size = |A|, prev = f(s[pos-1..pos+m])
+ll f(const string& s, int pos, ll prev, int m)
+{
+    ll res = 0;
+
+    if (pos == 0)
+    {
+        for (int i = 0; i < m; ++i)
+            res = (size*res + idA(s[pos + i])) % P;
+    } else
+    {
+        ll SM = fast_mod_exp(size, m - 1, P);
+
+        res = (prev - idA(s[pos - 1])*SM)*size + idA(s[pos+m-1]);
+        res %= P;
+    }
+
+    return res;
+}
+
+int main()
+{
+    string s = "abcdef", pattern = "cde";
+
+    int m = pattern.size();
+    ll h = f(pattern, 0, 0, m); 
+
+    printf("pattern (%s) hash = %lld\n", pattern.c_str(), h);
+
+    h = f(s, 0, 0, m); 
+    printf("s[0..2] (%s) hash = %lld\n", s.substr(0, m).c_str(), h);
+    
+    h = f(s, 1, h, m); 
+    printf("s[1..3] (%s) hash = %lld\n", s.substr(1, m).c_str(), h);
+
+    h = f(s, 2, h, m); 
+    printf("s[2..4] (%s) hash = %lld\n", s.substr(2, m).c_str(), h);
+
+    h = f(s, 3, h, m); 
+    printf("s[3..5] (%s) hash = %lld\n", s.substr(3, m).c_str(), h);
+
+    return 0;
+}
+```
+
+As funções apresentadas acima permitem uma implementação do algoritmo de 
+Karp-Rabin em C/C++:
+```C++
+int Karp_Rabin(const string& text, const string& pattern)
+{
+    int m = pattern.size(), n = text.size(), count = 0;
+    ll r = f(pattern, 0, 0, m), h = 0;
+
+    for (int i = 0; i < n - m + 1; ++i)
+    {
+        h = f(text, i, h, m);
+
+        if (h == r and text.substr(i, m) == pattern)
+            ++count;
+    }
+
+    return count;
+}
+```
+
+Se o padrão for pequeno (entre 8 e 12 caracteres), é possível definir uma
+função de hash `g` perfeita, que evita a necessidade de verificar se a 
+igualdade entre os _hashes_ são ou não uma colisão. Considere que o número de 
+caracteres `|A|` do alfabeto pode ser representado por `n` bits, e que uma
+variável do tipo `long long` tenha 64 _bits_ de tamanho. Se o tamanho `m` do
+padrão for menor ou igual a `64/n`, então a função `g` abaixo é um _hash_
+perfeito.
+```C++
+ll g(const string& s, int pos, ll prev, int m, int n)
+{
+    ll res = 0;
+
+    if (pos == 0)
+    {
+        for (int i = 0; i < m; ++i)
+        {
+            res <<= n;
+            res |= idA(s[i]);
+        }
+    } else
+    {
+        ll mask = (1 << n*m) - 1;
+
+        res = ((prev << n) | idA(s[pos + m - 1])) & mask;
+    }
+
+    return res;
+}
+```
+
+No pior caso (por exemplo, onde o padrão e o texto consistem na repetição de
+um mesmo caractere), o algoritmo de Karp-Rabin tem complexidade `O(nm)`. Se 
+um _hash_ perfeito for utilizado, o algoritmo tem complexidade `O(n + m)`.
+Na prática, para padrões grandes, é melhor utilizar o KMP: o algoritmo de
+Rabin-Karp é uma alternativa mais adequada a padrões pequenos.
+
 ### Referências
 
 HALIM, Steve; HALIM, Felix. [Competitive Programming 3](http://cpbook.net/), Lulu, 2013.
